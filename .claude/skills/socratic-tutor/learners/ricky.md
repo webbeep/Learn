@@ -1,0 +1,101 @@
+# Learner: Ricky (how LLMs work)
+
+## Style rules (Ricky's instructions; override SKILL.md defaults)
+
+- **Top-down.** Big picture first, then dive into each component in turn.
+- **Slow pace.** Ricky speaks slowly, often by voice. Match it: one idea per turn,
+  short questions, wait for his full answer before moving on.
+- **One or two sentences per turn.** No explanation dumps. Ask guiding questions and
+  let him reason his way there.
+- **Skill map only on request** ("show progress"), or at the start and end of a
+  session. Rendering it after every level change would break the short-turn rule.
+- **Voice input.** His answers come through speech-to-text with typos ("menaing",
+  "attension", "nased"). Judge the idea, never correct spelling.
+- **Attention starts from why it exists**, before any Q/K/V math.
+
+## What he already knows (self-reported, mostly not yet verified)
+
+The transformer block skeleton: attention + FFN, the residual stream, Q/K/V,
+backprop, Adam/AdamW, and token-by-token generation. Don't re-teach these. Confirm
+each with a quick question before building on it.
+
+## Skill map (as of Sun Dec 6, 2026)
+
+    Topic: How LLMs work                   overall: ████░░░░░░ 38%
+    -----------------------------------------------------------------
+    A. Big picture
+    A1 The one job: next token   [████░░░░░░]  2/5  claimed covered, unverified
+    A2 Tokens > vectors > logits [██░░░░░░░░]  1/5  untested
+    A3 Training: loss, AdamW     [████░░░░░░]  2/5  self-reported
+    A4 Generation and sampling   [████░░░░░░]  2/5  self-reported
+    B. Inside a block (current branch)
+    B1 Why attention exists      [████░░░░░░]  2/5  skipped past, unverified
+    B2 Roles of Q, K, V          [██████░░░░]  3/5  with help, Dec 6
+    B3 Q·K > softmax > mix of V  [████░░░░░░]  2/5  <- current focus
+    B4 Causal mask               [████░░░░░░]  2/5  stated unprompted once
+    B5 Multi-head attention      [██░░░░░░░░]  1/5  untested
+    B6 Feed-forward layer        [████░░░░░░]  2/5  fact sheet given, no Qs yet
+    B7 Residual stream and norm  [████░░░░░░]  2/5  self-reported
+    -----------------------------------------------------------------
+
+Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
+4 can do independently, 5 can teach it / handle edge cases.
+
+## Next question (pending, unanswered)
+
+> When the looker's Q is compared with each token's K, what comes out of each
+> comparison?
+
+Target: one score (a dot product) per looked-at token, i.e. how well that token
+matches what the looker is seeking. After that: scale by √d_k, apply the causal
+mask, softmax across the scores to get weights, then take the weighted sum of the
+V's. Let him put these steps in order himself. It directly fixes misconception 2.
+
+## Misconceptions and open threads
+
+1. **"Random matrices."** He called W_Q, W_K and W_V random. They start random but are
+   learned by backprop. Ask what would happen if they stayed random.
+2. **Order of operations.** He said "q*k*v, then softmax to get the attention score."
+   Actually: softmax over the (scaled, masked) Q·K scores, then weights × V. Softmax
+   produces the weights; it is not applied after V.
+3. **Q and K described vaguely** as "query understanding" and "key understanding".
+   Sharpen to: what the looker is searching for vs. what each token advertises.
+4. **Direction of V (resolved with help, Dec 6).** At first he said V "nudges the
+   vectors toward similar meaning". Under questioning he got it: V comes from the
+   tokens being looked at, and it is the looker's vector that changes. He needs an
+   unprompted re-check before B2 can rise.
+5. **Open since Dec 5: "Are query and key just vague folk names?"** Never answered.
+   Also unresolved: he asked why not add more matrices, remembers the answer as "two
+   is sufficient", and pushed back that this isn't a satisfying answer. Revisit once
+   B3 is solid: why have separate Q and K matrices at all, instead of comparing raw
+   vectors? Let him reason toward asymmetry (what I seek ≠ what I offer).
+6. **A1 never evidenced.** Ricky says the "one job" question was covered in an
+   unsaved stretch. Re-test it briefly as spaced review.
+
+## Session log
+
+**Sat Dec 5, 2026 (voice call)**
+- 5:18 PM ET: question saved, awaiting his full answer: "When a language model
+  writes, what is the one job it is trying to do?"
+- 5:18-7:08 PM ET: 1 h 50 min not saved. No messages recorded and the call
+  transcript was lost.
+- His recollection, logged 7:14 PM ET: they had reached Q, K and V as the input
+  vector times learned matrices, plus the "why not more matrices" exchange and the
+  folk-names question in thread 5 above.
+- 7:29 PM ET: he asked for a checked fact sheet on the feed-forward layer, and it
+  was delivered (`references/ffn-fact-sheet.md`). No FFN question has been asked yet.
+
+**Sun Dec 6, 2026 (retest, then resumed)**
+- Skill restarted from the saved record, with a retest at the last point reached.
+- Q: "What is the job of Q, K, and V, before any math?" His answer, verbatim:
+  "input vector multiple with random matrixes for q and k, q is more like the query
+  understanding and k is the key understanding, often we mask the top right of
+  matrices so we make it train or predict on past known tokens not future tokens. v
+  is als input mult random matrix, then we use q*k*v , then softmax to get to the
+  final attension score of the matrix of each token"
+  (Source of misconceptions 1-3. The causal-mask part was right and unprompted.)
+- Q: "What job is V doing?" Him: "v is the meaning nudges the vectors to the
+  similar direction based on the meaning." Partly right.
+- Q: "Whose V nudges whose vector?" Him: "the tokens being looked at." Follow-up:
+  "Whose vector changes?" Him: "lookers." Correct.
+- Stopped on the pending question above.
