@@ -130,4 +130,9 @@ dividing by the total? And where do √d_k and the mask fit?
   looker?" Him: "i dont understand the q" (the question). He asked for more
   visuals; style rules updated to add a picture to every question and use
   plainer words.
+- Re-asked with a picture: "How do you combine these three weighted V's into one
+  vector for 'sat'?" Him: "idk q*k*v?" Second miss on this step; misconception 2
+  is back. Narrowed: Q and K were already used up making the weights, so are they
+  needed again here? If he misses again, explain the weighted sum directly and then
+  re-test it from a new angle.
 - Stopped on the pending question above.
