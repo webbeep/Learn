@@ -43,11 +43,12 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> Is that score a single number for each looked-at token, or something bigger?
+> The raw scores can be any size, even negative. How would you turn them into
+> weights that share out the looker's attention?
 
-Context: he has just said the Q·K comparison gives "the score of what is being
-relevant and asked for", which is the right idea. Still to establish: it is one
-number per token (a dot product). After that: scale by √d_k, apply the causal
+Target: softmax across the scores, so the weights are positive and sum to 1
+(after scaling by √d_k and masking future tokens). Then weights × V. This is the
+step that fixes misconception 2 (he had softmax after V). After that: scale by √d_k, apply the causal
 mask, softmax across the scores to get weights, then take the weighted sum of the
 V's. Let him put these steps in order himself. It directly fixes misconception 2.
 
@@ -102,4 +103,6 @@ V's. Let him put these steps in order himself. It directly fixes misconception 2
   comparison?" Him: "the comparison gives the score of what is being relavant and
   asked for?" Right idea (relevance of each token to the looker's query), said
   tentatively. Not yet shown: one number per token, or how it is computed.
+- Q: "Is that score a single number per token, or something bigger?" Him: "score
+  for each token." Accepted: one score per looked-at token.
 - Stopped on the pending question above.
