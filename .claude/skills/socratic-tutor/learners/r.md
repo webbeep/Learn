@@ -153,4 +153,8 @@ softmax, then √d_k and the mask.
   do the weighted sum when it's broken into steps; still needs an unprompted check.
 - Q: "With the real weights, which word's V will 'sat' look most like?" Him:
   "cat." Correct.
+- Unprompted chain: "Fill boxes 1-3." Him: "q, k, q*k, softmax, input*v." Boxes
+  1 (Q·K) and 2 (softmax) right. Box 3 wrong: "input × V" makes the V's but leaves
+  out the weights and the adding up. Same gap as before; misconception 2 is only
+  partly fixed. Probe: in box 3, where do the softmax weights go?
 - Stopped on the pending question above.
