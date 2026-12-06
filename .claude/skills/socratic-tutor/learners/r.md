@@ -147,4 +147,6 @@ average of the V's. Once he has both, ask him to state the whole chain unprompte
   Narrowed to one line at a time: what is 1 × V("cat")?
 - Q: "What is 1 × V('cat')?" Him: "1." Wrong; see misconception 6. Made it
   concrete: V("cat") = [2, 5], so what is 1 × [2, 5]?
+- Q: "1 × [2, 5] = ?" Him: "[2, 5]." Correct. Linking back: with weights 0, 1, 0,
+  what does "sat" end up with? (Target: [2, 5], i.e. exactly V of "cat".)
 - Stopped on the pending question above.
