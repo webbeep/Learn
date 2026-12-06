@@ -59,13 +59,13 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Re-test of the weighted sum from a new angle, after the direct explanation:
+> **With the real weights (the 0.1, cat 0.7, sat 0.2), which word's V will "sat"
+> look most like?**
 
-> **If "cat" had weight 1 and the others had 0, what would "sat" get?**
-
-Target: exactly V of "cat". Then go to the other extreme: equal weights give the
-average of the V's. Once he has both, ask him to state the whole chain unprompted
-(Q·K scores, softmax weights, weighted sum of V's) to close misconception 2.
+Target: "cat", because its weight is biggest; the result is a blend. Then have him
+say the whole chain unprompted (Q·K scores, softmax weights, add up the weighted
+V's) to close misconception 2. After that: devil's advocate on softmax, then √d_k
+and the mask.
 
 ## Misconceptions and open threads
 
@@ -149,4 +149,6 @@ average of the V's. Once he has both, ask him to state the whole chain unprompte
   concrete: V("cat") = [2, 5], so what is 1 × [2, 5]?
 - Q: "1 × [2, 5] = ?" Him: "[2, 5]." Correct. Linking back: with weights 0, 1, 0,
   what does "sat" end up with? (Target: [2, 5], i.e. exactly V of "cat".)
+- Q: "Add the lines up: what does 'sat' end up with?" Him: "[2,5]." Correct. He can
+  do the weighted sum when it's broken into steps; still needs an unprompted check.
 - Stopped on the pending question above.
