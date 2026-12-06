@@ -92,6 +92,8 @@ one sentence). Then √d_k.
    said "1", and earlier he said 0 for the whole weighted sum. He may not picture
    V as a vector of numbers, or he may be tired. Use concrete numbers,
    e.g. V("cat") = [2, 5].
+   Related: decimal ratios trip him up (said 0.67 ÷ 0.33 = 1/2). Prefer block
+   pictures or whole numbers to decimals.
 7. **A1 never evidenced.** R. says the "one job" question was covered in an
    unsaved stretch. Re-test it briefly as spaced review.
 
@@ -189,4 +191,7 @@ one sentence). Then √d_k.
 - Q: "Before, cat was 2× the. After masking, how many times bigger?" Him: "more
   than half." True ("cat" holds more than half the weight) but not the ratio.
   Narrowed: 0.67 ÷ 0.33 = ?
+- Q: "0.67 ÷ 0.33 = ?" Him: "1/2." Inverted (should be 2). Decimal division may be a
+  barrier; switched to a block picture: "the" = 1 block, "cat" = 2 blocks, before
+  and after masking. How many "the" blocks fit in "cat"?
 - Stopped on the pending question above.
