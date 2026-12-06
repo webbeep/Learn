@@ -43,12 +43,12 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> Now you have one weight per token. What do you do with those weights?
+> After multiplying, you have one weighted V per token. How do they become the
+> single update for the looker?
 
-Target: take the weighted sum of those tokens' V vectors; that sum is what gets
-added to the looker's vector. If he puts it in order unprompted (scores, softmax,
-weights × V), misconception 2 is fixed. Later, devil's advocate: why softmax rather
-than just dividing by the total? And where do √d_k and the mask fit?
+Target: add them up (the weighted sum), and that sum goes into the looker's vector
+through the residual add. Next, devil's advocate: why softmax rather than just
+dividing by the total? And where do √d_k and the mask fit?
 
 ## Misconceptions and open threads
 
@@ -106,4 +106,6 @@ than just dividing by the total? And where do √d_k and the mask fit?
 - Q: "Raw scores can be any size, even negative; how do you turn them into
   weights?" Him: "you softmax it." Correct: softmax is now on the scores, not
   after V.
+- Q: "One weight per token; what do you do with those weights?" Him: "multiply with
+  v." Right, but the sum is still missing.
 - Stopped on the pending question above.
