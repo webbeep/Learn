@@ -59,13 +59,13 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> **With the real weights (the 0.1, cat 0.7, sat 0.2), which word's V will "sat"
-> look most like?**
+> **Fill the three empty steps, from Q and K to the new vector for "sat".**
+> (picture: Q, K -> [ 1 ] -> [ 2 ] -> [ 3 ] -> new "sat")
 
-Target: "cat", because its weight is biggest; the result is a blend. Then have him
-say the whole chain unprompted (Q·K scores, softmax weights, add up the weighted
-V's) to close misconception 2. After that: devil's advocate on softmax, then √d_k
-and the mask.
+Target, unprompted: 1) Q·K gives a score per token, 2) softmax turns the scores
+into weights, 3) add up the weighted V's. Getting this right closes
+misconception 2 and is the unprompted check B3 needs. Then devil's advocate on
+softmax, then √d_k and the mask.
 
 ## Misconceptions and open threads
 
@@ -151,4 +151,6 @@ and the mask.
   what does "sat" end up with? (Target: [2, 5], i.e. exactly V of "cat".)
 - Q: "Add the lines up: what does 'sat' end up with?" Him: "[2,5]." Correct. He can
   do the weighted sum when it's broken into steps; still needs an unprompted check.
+- Q: "With the real weights, which word's V will 'sat' look most like?" Him:
+  "cat." Correct.
 - Stopped on the pending question above.
