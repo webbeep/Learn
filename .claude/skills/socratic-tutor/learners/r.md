@@ -165,4 +165,6 @@ full chain unprompted early next session (spaced review).
   weight then add up." Correct. The chain is now complete, though reached with
   help: B3 raised to 3/5. Misconception 2 is mostly fixed; needs an unprompted
   re-check next session.
+- He added "and the vectors", read as completing step 3: each weight multiplies
+  its V vector. Confirmed, and the softmax question was re-asked.
 - Stopped on the pending question above.
