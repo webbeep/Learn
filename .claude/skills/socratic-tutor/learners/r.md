@@ -59,14 +59,13 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Re-asked with a picture (looker "sat"; tokens "the", "cat", "sat" with weights
-0.1, 0.7, 0.2, each times its V):
+Re-test of the weighted sum from a new angle, after the direct explanation:
 
-> **How do you combine these three weighted V's into one vector for "sat"?**
+> **If "cat" had weight 1 and the others had 0, what would "sat" get?**
 
-Target: add them up (the weighted sum); that sum goes into the looker's vector
-through the residual add. Then devil's advocate: why softmax rather than just
-dividing by the total? And where do √d_k and the mask fit?
+Target: exactly V of "cat". Then go to the other extreme: equal weights give the
+average of the V's. Once he has both, ask him to state the whole chain unprompted
+(Q·K scores, softmax weights, weighted sum of V's) to close misconception 2.
 
 ## Misconceptions and open threads
 
@@ -135,4 +134,8 @@ dividing by the total? And where do √d_k and the mask fit?
   is back. Narrowed: Q and K were already used up making the weights, so are they
   needed again here? If he misses again, explain the weighted sum directly and then
   re-test it from a new angle.
+- Q: "At step 3, do you still need Q and K, or only the weights and the V's?" Him:
+  "one input vector * v matrix." True for how each V is made, but it doesn't answer
+  the question. Third miss on this step, so the tutor explained it directly: add up
+  the weighted V's. Re-test pending.
 - Stopped on the pending question above.
