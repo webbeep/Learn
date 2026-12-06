@@ -138,4 +138,7 @@ average of the V's. Once he has both, ask him to state the whole chain unprompte
   "one input vector * v matrix." True for how each V is made, but it doesn't answer
   the question. Third miss on this step, so the tutor explained it directly: add up
   the weighted V's. Re-test pending.
+- Re-test: "If 'cat' had weight 1 and the others 0, what would 'sat' get?" Him:
+  "0." Wrong. Maybe he multiplied everything together instead of adding.
+  Narrowed to one line at a time: what is 1 × V("cat")?
 - Stopped on the pending question above.
