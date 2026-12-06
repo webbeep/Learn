@@ -172,4 +172,8 @@ softmax? (Then they no longer sum to 1.) After that: why scale by √d_k.
   is 0. Probe: what is the total here, and can you divide by it?
 - Q: "What's the total here, and can you divide by it?" Him: "total is 0 you
   cannot divide." Correct. Softmax challenge passed.
+- Q: "Mask before softmax or after?" Him: "before after softmax." Unsure. Probe by
+  trying "after": weights 0.1, 0.7, 0.2, hide "cat" and "sat"; what do the
+  remaining weights add up to? (Target: 0.1, not 1, so masking after softmax
+  breaks the sum.)
 - Stopped on the pending question above.
