@@ -37,7 +37,7 @@ each with a quick question before building on it.
 
 ## Skill map (as of Sun Dec 6, 2026, updated mid-session)
 
-    Topic: How LLMs work                   overall: ████░░░░░░ 40%
+    Topic: How LLMs work                   overall: ████░░░░░░ 42%
     -----------------------------------------------------------------
     A. Big picture
     A1 The one job: next token   [████░░░░░░]  2/5  claimed covered, unverified
@@ -48,7 +48,7 @@ each with a quick question before building on it.
     B1 Why attention exists      [████░░░░░░]  2/5  skipped past, unverified
     B2 Roles of Q, K, V          [██████░░░░]  3/5  with help, Dec 6
     B3 Q·K > softmax > mix of V  [██████░░░░]  3/5  with help, Dec 6 <- focus
-    B4 Causal mask               [████░░░░░░]  2/5  stated unprompted once
+    B4 Causal mask               [██████░░░░]  3/5  before softmax, Dec 6
     B5 Multi-head attention      [██░░░░░░░░]  1/5  untested
     B6 Feed-forward layer        [████░░░░░░]  2/5  fact sheet given, no Qs yet
     B7 Residual stream and norm  [████░░░░░░]  2/5  self-reported
@@ -59,16 +59,13 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-His own challenge: doesn't masking before softmax make irrelevant tokens more
-relevant? Picture: visible "the" 0.2, "cat" 0.4, hidden future word 0.4. After the
-mask and softmax: "the" 0.33, "cat" 0.67.
+How the mask actually works:
 
-> **Before, "cat" was 2× "the". After, how many times bigger is it?**
+> **Softmax gives big scores big weights. What score would a future word need
+> to get weight 0?**
 
-Target: still 2× (0.67 / 0.33). Softmax keeps the ratios between the visible
-tokens, so the ranking doesn't change; the visible tokens only share the hidden
-word's weight. Then: masking means setting future scores to −∞ (new material,
-one sentence). Then √d_k.
+Target: a hugely negative score, in practice −∞ (exp(−∞) = 0). So the mask sets
+future scores to −∞ before softmax. Then: why scale scores by √d_k before softmax.
 
 ## Misconceptions and open threads
 
@@ -197,4 +194,8 @@ one sentence). Then √d_k.
 - Blocks: "After masking, how many 'the's fit inside 'cat'?" Him: "2." Correct; the
   block picture worked. Asked him to answer his own challenge: does masking
   change which visible word is most relevant?
+- Q: "Did the mask make a less relevant word more relevant than 'cat'?" Him: "cat
+  is more relavent but 'the' is also more relavant." Correct and precise: both
+  visible words gain weight, the order stays. He resolved his own challenge.
+  B4 raised to 3/5.
 - Stopped on the pending question above.
