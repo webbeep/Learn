@@ -43,14 +43,12 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> The raw scores can be any size, even negative. How would you turn them into
-> weights that share out the looker's attention?
+> Now you have one weight per token. What do you do with those weights?
 
-Target: softmax across the scores, so the weights are positive and sum to 1
-(after scaling by √d_k and masking future tokens). Then weights × V. This is the
-step that fixes misconception 2 (he had softmax after V). After that: scale by √d_k, apply the causal
-mask, softmax across the scores to get weights, then take the weighted sum of the
-V's. Let him put these steps in order himself. It directly fixes misconception 2.
+Target: take the weighted sum of those tokens' V vectors; that sum is what gets
+added to the looker's vector. If he puts it in order unprompted (scores, softmax,
+weights × V), misconception 2 is fixed. Later, devil's advocate: why softmax rather
+than just dividing by the total? And where do √d_k and the mask fit?
 
 ## Misconceptions and open threads
 
@@ -105,4 +103,7 @@ V's. Let him put these steps in order himself. It directly fixes misconception 2
   tentatively. Not yet shown: one number per token, or how it is computed.
 - Q: "Is that score a single number per token, or something bigger?" Him: "score
   for each token." Accepted: one score per looked-at token.
+- Q: "Raw scores can be any size, even negative; how do you turn them into
+  weights?" Him: "you softmax it." Correct: softmax is now on the scores, not
+  after V.
 - Stopped on the pending question above.
