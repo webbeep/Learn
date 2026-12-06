@@ -35,9 +35,9 @@ The transformer block skeleton: attention + FFN, the residual stream, Q/K/V,
 backprop, Adam/AdamW, and token-by-token generation. Don't re-teach these. Confirm
 each with a quick question before building on it.
 
-## Skill map (as of Sun Dec 6, 2026)
+## Skill map (as of Sun Dec 6, 2026, updated mid-session)
 
-    Topic: How LLMs work                   overall: ████░░░░░░ 38%
+    Topic: How LLMs work                   overall: ████░░░░░░ 40%
     -----------------------------------------------------------------
     A. Big picture
     A1 The one job: next token   [████░░░░░░]  2/5  claimed covered, unverified
@@ -47,7 +47,7 @@ each with a quick question before building on it.
     B. Inside a block (current branch)
     B1 Why attention exists      [████░░░░░░]  2/5  skipped past, unverified
     B2 Roles of Q, K, V          [██████░░░░]  3/5  with help, Dec 6
-    B3 Q·K > softmax > mix of V  [████░░░░░░]  2/5  <- current focus
+    B3 Q·K > softmax > mix of V  [██████░░░░]  3/5  with help, Dec 6 <- focus
     B4 Causal mask               [████░░░░░░]  2/5  stated unprompted once
     B5 Multi-head attention      [██░░░░░░░░]  1/5  untested
     B6 Feed-forward layer        [████░░░░░░]  2/5  fact sheet given, no Qs yet
@@ -59,13 +59,14 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> **Fill the three empty steps, from Q and K to the new vector for "sat".**
-> (picture: Q, K -> [ 1 ] -> [ 2 ] -> [ 3 ] -> new "sat")
+Devil's advocate on softmax:
 
-Target, unprompted: 1) Q·K gives a score per token, 2) softmax turns the scores
-into weights, 3) add up the weighted V's. Getting this right closes
-misconception 2 and is the unprompted check B3 needs. Then devil's advocate on
-softmax, then √d_k and the mask.
+> **Scores are 2, −1, −1. What goes wrong if you just divide each by the total?**
+
+Target: the total is 0, so you'd divide by zero; negative scores would also give
+negative weights. Softmax makes every weight positive and the weights sum to 1.
+Next: why scale by √d_k, and where the mask goes (before softmax). Re-check the
+full chain unprompted early next session (spaced review).
 
 ## Misconceptions and open threads
 
@@ -160,4 +161,8 @@ softmax, then √d_k and the mask.
 - Q: "In box 3, where do the weights from box 2 go?" Him: "input * v, add up the
   weights for the last token." Closer, but he adds the weights, not the weighted
   V's. Probe: 0.1 + 0.7 + 0.2 = 1, a single number. Can that be the new vector?
+- Q: "Can the single number 1 be the new vector?" Him: "no we multiply with the
+  weight then add up." Correct. The chain is now complete, though reached with
+  help: B3 raised to 3/5. Misconception 2 is mostly fixed; needs an unprompted
+  re-check next session.
 - Stopped on the pending question above.
