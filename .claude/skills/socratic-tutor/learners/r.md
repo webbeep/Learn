@@ -1,9 +1,9 @@
-# Learner: Ricky (how LLMs work)
+# Learner: R. (how LLMs work)
 
-## Style rules (Ricky's instructions; override SKILL.md defaults)
+## Style rules (R.'s instructions; override SKILL.md defaults)
 
 - **Top-down.** Big picture first, then dive into each component in turn.
-- **Slow pace.** Ricky speaks slowly, often by voice. Match it: one idea per turn,
+- **Slow pace.** R. speaks slowly, often by voice. Match it: one idea per turn,
   short questions, wait for his full answer before moving on.
 - **One or two sentences per turn.** No explanation dumps. Ask guiding questions and
   let him reason his way there.
@@ -43,11 +43,11 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> When the looker's Q is compared with each token's K, what comes out of each
-> comparison?
+> Is that score a single number for each looked-at token, or something bigger?
 
-Target: one score (a dot product) per looked-at token, i.e. how well that token
-matches what the looker is seeking. After that: scale by √d_k, apply the causal
+Context: he has just said the Q·K comparison gives "the score of what is being
+relevant and asked for", which is the right idea. Still to establish: it is one
+number per token (a dot product). After that: scale by √d_k, apply the causal
 mask, softmax across the scores to get weights, then take the weighted sum of the
 V's. Let him put these steps in order himself. It directly fixes misconception 2.
 
@@ -69,7 +69,7 @@ V's. Let him put these steps in order himself. It directly fixes misconception 2
    is sufficient", and pushed back that this isn't a satisfying answer. Revisit once
    B3 is solid: why have separate Q and K matrices at all, instead of comparing raw
    vectors? Let him reason toward asymmetry (what I seek ≠ what I offer).
-6. **A1 never evidenced.** Ricky says the "one job" question was covered in an
+6. **A1 never evidenced.** R. says the "one job" question was covered in an
    unsaved stretch. Re-test it briefly as spaced review.
 
 ## Session log
@@ -98,4 +98,8 @@ V's. Let him put these steps in order himself. It directly fixes misconception 2
   similar direction based on the meaning." Partly right.
 - Q: "Whose V nudges whose vector?" Him: "the tokens being looked at." Follow-up:
   "Whose vector changes?" Him: "lookers." Correct.
+- Q: "When the looker's Q is compared with each token's K, what comes out of each
+  comparison?" Him: "the comparison gives the score of what is being relavant and
+  asked for?" Right idea (relevance of each token to the looker's query), said
+  tentatively. Not yet shown: one number per token, or how it is computed.
 - Stopped on the pending question above.

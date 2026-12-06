@@ -12,7 +12,7 @@ questions that force the user to reason, predict, and explain — not by lecturi
 ## Learner profiles and saved state (local addition, not in Jane Street's copy)
 
 Before starting or resuming a session, check `learners/` in this skill's folder for
-a file about the current learner (for example `learners/ricky.md`). If one exists:
+a file about the current learner (for example `learners/r.md`). If one exists:
 
 - Read it fully before your first question. Its style rules override the defaults
   in this file wherever they conflict (turn length, pace, when to show the map).

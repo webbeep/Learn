@@ -1,6 +1,6 @@
 # Fact sheet: the feed-forward (FFN) layer
 
-Delivered to Ricky on Dec 5, 2026, 7:29 PM ET. Sources are the papers and the
+Delivered to R. on Dec 5, 2026, 7:29 PM ET. Sources are the papers and the
 GPT-2 code; anything short of that is marked. This is the tutor's reference for
 checking facts. Teach it through questions, not by reading it out.
 
