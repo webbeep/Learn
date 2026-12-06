@@ -12,6 +12,15 @@
 - **Voice input.** His answers come through speech-to-text with typos ("menaing",
   "attension", "nased"). Judge the idea, never correct spelling.
 - **Attention starts from why it exists**, before any Q/K/V math.
+- **A picture with every question.** Each turn gets a small plain-text diagram
+  (a table, arrows or a tiny worked example with real words like "the cat sat")
+  showing where we are, then the question in **bold**. Keep diagrams to a few
+  lines.
+- **Easy to read.** Short, plain words. No dense paragraphs, no stacked symbols.
+  Name a symbol in words the first time ("Q, the looker's question"). One bold
+  key phrase at most besides the question.
+- **If he says he doesn't understand the question,** that is not a wrong answer.
+  Re-ask the same idea more simply, with a concrete example in the picture.
 
 ## What he already knows (self-reported, mostly not yet verified)
 
@@ -43,11 +52,13 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> After multiplying, you have one weighted V per token. How do they become the
-> single update for the looker?
+Re-asked with a picture (looker "sat"; tokens "the", "cat", "sat" with weights
+0.1, 0.7, 0.2, each times its V):
 
-Target: add them up (the weighted sum), and that sum goes into the looker's vector
-through the residual add. Next, devil's advocate: why softmax rather than just
+> **How do you combine these three weighted V's into one vector for "sat"?**
+
+Target: add them up (the weighted sum); that sum goes into the looker's vector
+through the residual add. Then devil's advocate: why softmax rather than just
 dividing by the total? And where do √d_k and the mask fit?
 
 ## Misconceptions and open threads
@@ -108,4 +119,8 @@ dividing by the total? And where do √d_k and the mask fit?
   after V.
 - Q: "One weight per token; what do you do with those weights?" Him: "multiply with
   v." Right, but the sum is still missing.
+- Q: "One weighted V per token; how do they become a single update for the
+  looker?" Him: "i dont understand the q" (the question). He asked for more
+  visuals; style rules updated to add a picture to every question and use
+  plainer words.
 - Stopped on the pending question above.
