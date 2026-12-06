@@ -194,4 +194,7 @@ one sentence). Then √d_k.
 - Q: "0.67 ÷ 0.33 = ?" Him: "1/2." Inverted (should be 2). Decimal division may be a
   barrier; switched to a block picture: "the" = 1 block, "cat" = 2 blocks, before
   and after masking. How many "the" blocks fit in "cat"?
+- Blocks: "After masking, how many 'the's fit inside 'cat'?" Him: "2." Correct; the
+  block picture worked. Asked him to answer his own challenge: does masking
+  change which visible word is most relevant?
 - Stopped on the pending question above.
