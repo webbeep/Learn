@@ -176,4 +176,6 @@ softmax? (Then they no longer sum to 1.) After that: why scale by √d_k.
   trying "after": weights 0.1, 0.7, 0.2, hide "cat" and "sat"; what do the
   remaining weights add up to? (Target: 0.1, not 1, so masking after softmax
   breaks the sum.)
+- Q: "Mask after softmax: what do the weights add up to?" Him: "0.1." Correct.
+  Asked: so should the mask go before or after softmax?
 - Stopped on the pending question above.
