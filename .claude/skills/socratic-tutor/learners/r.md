@@ -59,13 +59,14 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-How the mask actually works:
+Why scale by √d_k, step 1:
 
-> **Softmax gives big scores big weights. What score would a future word need
-> to get weight 0?**
+> **Q·K adds up one product per number in the vector. With 100 numbers instead
+> of 2, do the scores get bigger or smaller?**
 
-Target: a hugely negative score, in practice −∞ (exp(−∞) = 0). So the mask sets
-future scores to −∞ before softmax. Then: why scale scores by √d_k before softmax.
+Target: bigger (more terms added). Step 2: what does softmax do with very big
+scores? (almost all the weight lands on one word, and gradients vanish). Step 3:
+so divide the scores by √d_k to keep them a normal size.
 
 ## Misconceptions and open threads
 
@@ -198,4 +199,6 @@ future scores to −∞ before softmax. Then: why scale scores by √d_k before 
   is more relavent but 'the' is also more relavant." Correct and precise: both
   visible words gain weight, the order stays. He resolved his own challenge.
   B4 raised to 3/5.
+- Q: "What score would a future word need to get weight 0?" Him: "-inf." Correct,
+  unprompted. The mask is understood end to end.
 - Stopped on the pending question above.
