@@ -59,14 +59,13 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Devil's advocate on softmax:
+Causal mask placement (B4):
 
-> **Scores are 2, −1, −1. What goes wrong if you just divide each by the total?**
+> **Where does the mask go: before softmax or after it?**
 
-Target: the total is 0, so you'd divide by zero; negative scores would also give
-negative weights. Softmax makes every weight positive and the weights sum to 1.
-Next: why scale by √d_k, and where the mask goes (before softmax). Re-check the
-full chain unprompted early next session (spaced review).
+Target: before. Future scores are set to −∞, so softmax gives them weight 0 and the
+remaining weights still sum to 1. Follow-up: why not just zero the weights after
+softmax? (Then they no longer sum to 1.) After that: why scale by √d_k.
 
 ## Misconceptions and open threads
 
@@ -171,4 +170,6 @@ full chain unprompted early next session (spaced review).
   total?" Him: "it gets negative, so we softmax to get 0-1." Main point right
   (negative weights; softmax gives weights between 0 and 1). Missed that the total
   is 0. Probe: what is the total here, and can you divide by it?
+- Q: "What's the total here, and can you divide by it?" Him: "total is 0 you
+  cannot divide." Correct. Softmax challenge passed.
 - Stopped on the pending question above.
