@@ -59,13 +59,16 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Causal mask placement (B4):
+His own challenge: doesn't masking before softmax make irrelevant tokens more
+relevant? Picture: visible "the" 0.2, "cat" 0.4, hidden future word 0.4. After the
+mask and softmax: "the" 0.33, "cat" 0.67.
 
-> **Where does the mask go: before softmax or after it?**
+> **Before, "cat" was 2× "the". After, how many times bigger is it?**
 
-Target: before. Future scores are set to −∞, so softmax gives them weight 0 and the
-remaining weights still sum to 1. Follow-up: why not just zero the weights after
-softmax? (Then they no longer sum to 1.) After that: why scale by √d_k.
+Target: still 2× (0.67 / 0.33). Softmax keeps the ratios between the visible
+tokens, so the ranking doesn't change; the visible tokens only share the hidden
+word's weight. Then: masking means setting future scores to −∞ (new material,
+one sentence). Then √d_k.
 
 ## Misconceptions and open threads
 
@@ -178,4 +181,9 @@ softmax? (Then they no longer sum to 1.) After that: why scale by √d_k.
   breaks the sum.)
 - Q: "Mask after softmax: what do the weights add up to?" Him: "0.1." Correct.
   Asked: so should the mask go before or after softmax?
+- Q: "So should the mask go before or after softmax?" Him: "before then, but isnt
+  that gonna make some irrelavant token become more relavant?" Correct answer,
+  plus a good challenge he raised himself (renormalization). B4 evidence: now 2
+  checks (stated unprompted earlier, and reasoned out here with help). Kept at
+  2/5 until he resolves his own challenge.
 - Stopped on the pending question above.
