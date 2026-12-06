@@ -85,7 +85,11 @@ average of the V's. Once he has both, ask him to state the whole chain unprompte
    is sufficient", and pushed back that this isn't a satisfying answer. Revisit once
    B3 is solid: why have separate Q and K matrices at all, instead of comparing raw
    vectors? Let him reason toward asymmetry (what I seek ≠ what I offer).
-6. **A1 never evidenced.** R. says the "one job" question was covered in an
+6. **V treated as a plain number? (new, Dec 6).** Asked "what is 1 × V('cat')?" he
+   said "1", and earlier he said 0 for the whole weighted sum. He may not picture
+   V as a vector of numbers, or he may be tired. Use concrete numbers,
+   e.g. V("cat") = [2, 5].
+7. **A1 never evidenced.** R. says the "one job" question was covered in an
    unsaved stretch. Re-test it briefly as spaced review.
 
 ## Session log
@@ -141,4 +145,6 @@ average of the V's. Once he has both, ask him to state the whole chain unprompte
 - Re-test: "If 'cat' had weight 1 and the others 0, what would 'sat' get?" Him:
   "0." Wrong. Maybe he multiplied everything together instead of adding.
   Narrowed to one line at a time: what is 1 × V("cat")?
+- Q: "What is 1 × V('cat')?" Him: "1." Wrong; see misconception 6. Made it
+  concrete: V("cat") = [2, 5], so what is 1 × [2, 5]?
 - Stopped on the pending question above.
