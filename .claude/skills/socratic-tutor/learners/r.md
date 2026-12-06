@@ -167,4 +167,8 @@ full chain unprompted early next session (spaced review).
   re-check next session.
 - He added "and the vectors", read as completing step 3: each weight multiplies
   its V vector. Confirmed, and the softmax question was re-asked.
+- Softmax challenge: "Scores 2, −1, −1: what goes wrong if you divide each by the
+  total?" Him: "it gets negative, so we softmax to get 0-1." Main point right
+  (negative weights; softmax gives weights between 0 and 1). Missed that the total
+  is 0. Probe: what is the total here, and can you divide by it?
 - Stopped on the pending question above.
