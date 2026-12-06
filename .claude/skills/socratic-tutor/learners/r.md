@@ -186,4 +186,7 @@ one sentence). Then √d_k.
   plus a good challenge he raised himself (renormalization). B4 evidence: now 2
   checks (stated unprompted earlier, and reasoned out here with help). Kept at
   2/5 until he resolves his own challenge.
+- Q: "Before, cat was 2× the. After masking, how many times bigger?" Him: "more
+  than half." True ("cat" holds more than half the weight) but not the ratio.
+  Narrowed: 0.67 ÷ 0.33 = ?
 - Stopped on the pending question above.
