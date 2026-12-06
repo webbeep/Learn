@@ -157,4 +157,7 @@ softmax, then √d_k and the mask.
   1 (Q·K) and 2 (softmax) right. Box 3 wrong: "input × V" makes the V's but leaves
   out the weights and the adding up. Same gap as before; misconception 2 is only
   partly fixed. Probe: in box 3, where do the softmax weights go?
+- Q: "In box 3, where do the weights from box 2 go?" Him: "input * v, add up the
+  weights for the last token." Closer, but he adds the weights, not the weighted
+  V's. Probe: 0.1 + 0.7 + 0.2 = 1, a single number. Can that be the new vector?
 - Stopped on the pending question above.
