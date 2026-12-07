@@ -59,14 +59,15 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Why scale by √d_k, step 2 (block picture; softmax weights are real values):
-small scores 2, 1 give about 73% / 27%; big scores 20, 10 give about 99.99% / 0%.
+After the direct explanation (big scores make softmax put almost all the weight
+on one word), re-test from the weighted-sum angle:
 
-> **When the scores get big, what happens to how softmax shares the weight?**
+> **If "the" gets almost 0 weight, how much of V("the") ends up in the new
+> vector?**
 
-Target: nearly all the weight goes to one word, and the others are ignored.
-(Bonus: the gradients become tiny, which hurts learning.) Step 3: so divide the
-scores by √d_k to keep them a normal size.
+Target: almost none, so the looker ignores every word but one. That's why scores
+are divided by √d_k: to keep them small enough for a real blend. Then ask him to
+say in his own words why we divide by √d_k.
 
 ## Misconceptions and open threads
 
@@ -206,4 +207,8 @@ scores by √d_k to keep them a normal size.
 - Q: "When scores get big, what happens to how softmax shares the weight?" Him:
   "Softmax." Doesn't answer it; maybe a voice slip or he lost the thread. Re-asked
   narrower: in the big-score row, which word gets almost all the weight?
+- Q: "In the big-score row, which word gets almost all the weight?" Him: "It
+  squises the weight to 0-1." True of softmax in general, but it misses the
+  question. Third miss on step 2, so the tutor explained it directly: big scores
+  make softmax give almost everything to the top word. Re-test pending.
 - Stopped on the pending question above.
