@@ -59,14 +59,14 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Fixing box 5 of his recap (picture marks boxes 1-3 ✔, box 5 ✘):
+The missing box in his recap:
 
-> **Box 3 (softmax) gave you weights. What should box 5 do with them?**
+> **One step is missing: the one that hides future words. Which box does it go
+> next to?**
 
-Target: multiply each V by its weight and add them up. Then the second gap: where
-does the mask go? (Before softmax; he left it out of the recap.) If misconception 2
-comes back again next session, drill the weighted sum with concrete numbers
-before moving on.
+Target: the mask goes after ÷√d and before softmax (future scores set to −∞).
+Then the chain is complete. Next session: open with an unprompted recap as spaced
+review. If box 5 comes out as "weights × V, add up", raise B3 to 4/5.
 
 ## Misconceptions and open threads
 
@@ -225,4 +225,6 @@ before moving on.
   B3 stays at 3/5. Probe: what should box 5 do with the softmax weights?
 - Q: "What should box 5 do with the softmax weights?" Him: "Weights * v." Right,
   but the adding up is missing again. Probe: three weighted V's, then what?
+- Q: "Three weighted V's: what's the last step to get one vector?" Him: "Add them
+  up." Correct.
 - Stopped on the pending question above.
