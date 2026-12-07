@@ -210,4 +210,7 @@ recap of the full attention chain with the scaling and the mask in it.
   make softmax give almost everything to the top word. Re-test pending.
 - Re-test: "If 'the' gets almost 0 weight, how much of V('the') ends up in the new
   vector?" Him: "0." Correct.
+- Q: "What could we do to the scores before softmax to stop one word taking
+  all?" Him: "Idk we add masks?" Miss (a mask hides words; it doesn't blend them).
+  Narrowed: how do you turn 20, 10 into 2, 1?
 - Stopped on the pending question above.
