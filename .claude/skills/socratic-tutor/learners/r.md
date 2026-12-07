@@ -203,4 +203,7 @@ scores by √d_k to keep them a normal size.
   unprompted. The mask is understood end to end.
 - Mon Dec 7: Q: "With 100 numbers instead of 2, do scores get bigger or smaller?"
   Him: "Bigger." Correct.
+- Q: "When scores get big, what happens to how softmax shares the weight?" Him:
+  "Softmax." Doesn't answer it; maybe a voice slip or he lost the thread. Re-asked
+  narrower: in the big-score row, which word gets almost all the weight?
 - Stopped on the pending question above.
