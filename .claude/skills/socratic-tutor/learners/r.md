@@ -223,4 +223,6 @@ before moving on.
   is the making of V, fine as prep. Box 5 "q*k*v" is wrong: misconception 2 came
   back unprompted, even though he got the weighted sum right with help earlier.
   B3 stays at 3/5. Probe: what should box 5 do with the softmax weights?
+- Q: "What should box 5 do with the softmax weights?" Him: "Weights * v." Right,
+  but the adding up is missing again. Probe: three weighted V's, then what?
 - Stopped on the pending question above.
