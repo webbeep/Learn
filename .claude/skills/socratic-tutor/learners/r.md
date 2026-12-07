@@ -59,15 +59,14 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Unprompted recap of the whole attention chain (5 empty boxes):
+Fixing box 5 of his recap (picture marks boxes 1-3 ✔, box 5 ✘):
 
-> **Fill the 5 boxes, from Q and K to the new vector for "sat".**
+> **Box 3 (softmax) gave you weights. What should box 5 do with them?**
 
-Target: 1) Q·K scores, 2) divide by √d_k, 3) mask (future scores to −∞),
-4) softmax to get weights, 5) add up the weighted V's. Steps 2 and 3 may come in
-either order. Getting step 5 right unprompted is the check B3 needs to reach 4/5.
-After this: B5 multi-head, or spaced review of A1 / B1, which are still
-unverified.
+Target: multiply each V by its weight and add them up. Then the second gap: where
+does the mask go? (Before softmax; he left it out of the recap.) If misconception 2
+comes back again next session, drill the weighted sum with concrete numbers
+before moving on.
 
 ## Misconceptions and open threads
 
@@ -219,4 +218,9 @@ unverified.
 - Q: "What math turns 20, 10 into 2, 1?" Him: "Idk division?" Correct, if unsure.
   Named it: the transformer divides the scores by √d_k (the square root of how many
   numbers are in K).
+- Unprompted recap, 5 boxes. Him: "Q*k, divided by sqrt of d, softmax, input * v,
+  q*k*v." Boxes 1-3 right (Q·K, ÷√d, softmax). Mask left out. Box 4 "input × V"
+  is the making of V, fine as prep. Box 5 "q*k*v" is wrong: misconception 2 came
+  back unprompted, even though he got the weighted sum right with help earlier.
+  B3 stays at 3/5. Probe: what should box 5 do with the softmax weights?
 - Stopped on the pending question above.
