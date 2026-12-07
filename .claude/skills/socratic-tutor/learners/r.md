@@ -59,14 +59,14 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-Why scale by √d_k, step 1:
+Why scale by √d_k, step 2 (block picture; softmax weights are real values):
+small scores 2, 1 give about 73% / 27%; big scores 20, 10 give about 99.99% / 0%.
 
-> **Q·K adds up one product per number in the vector. With 100 numbers instead
-> of 2, do the scores get bigger or smaller?**
+> **When the scores get big, what happens to how softmax shares the weight?**
 
-Target: bigger (more terms added). Step 2: what does softmax do with very big
-scores? (almost all the weight lands on one word, and gradients vanish). Step 3:
-so divide the scores by √d_k to keep them a normal size.
+Target: nearly all the weight goes to one word, and the others are ignored.
+(Bonus: the gradients become tiny, which hurts learning.) Step 3: so divide the
+scores by √d_k to keep them a normal size.
 
 ## Misconceptions and open threads
 
@@ -201,4 +201,6 @@ so divide the scores by √d_k to keep them a normal size.
   B4 raised to 3/5.
 - Q: "What score would a future word need to get weight 0?" Him: "-inf." Correct,
   unprompted. The mask is understood end to end.
+- Mon Dec 7: Q: "With 100 numbers instead of 2, do scores get bigger or smaller?"
+  Him: "Bigger." Correct.
 - Stopped on the pending question above.
