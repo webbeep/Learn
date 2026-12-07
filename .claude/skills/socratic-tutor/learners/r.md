@@ -59,12 +59,15 @@ Levels: 0 unaware, 1 heard of it, 2 can follow along, 3 can do with help,
 
 ## Next question (pending, unanswered)
 
-> **Big scores make "sat" copy just one word. What could we do to the scores
-> before softmax to stop that?**
+Unprompted recap of the whole attention chain (5 empty boxes):
 
-Target: make them smaller, i.e. divide them. Then name it: the transformer divides
-by √d_k (the square root of how many numbers are in K). Then a quick unprompted
-recap of the full attention chain with the scaling and the mask in it.
+> **Fill the 5 boxes, from Q and K to the new vector for "sat".**
+
+Target: 1) Q·K scores, 2) divide by √d_k, 3) mask (future scores to −∞),
+4) softmax to get weights, 5) add up the weighted V's. Steps 2 and 3 may come in
+either order. Getting step 5 right unprompted is the check B3 needs to reach 4/5.
+After this: B5 multi-head, or spaced review of A1 / B1, which are still
+unverified.
 
 ## Misconceptions and open threads
 
@@ -213,4 +216,7 @@ recap of the full attention chain with the scaling and the mask in it.
 - Q: "What could we do to the scores before softmax to stop one word taking
   all?" Him: "Idk we add masks?" Miss (a mask hides words; it doesn't blend them).
   Narrowed: how do you turn 20, 10 into 2, 1?
+- Q: "What math turns 20, 10 into 2, 1?" Him: "Idk division?" Correct, if unsure.
+  Named it: the transformer divides the scores by √d_k (the square root of how many
+  numbers are in K).
 - Stopped on the pending question above.
